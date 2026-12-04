@@ -1,3 +1,3 @@
-https://nazmul142965.github.io/Portfolio/portfolio.html 
+nazmulhsn.vercel.app
 
-https://portfolio-amber-tau-20.vercel.app/portfolio.html
+nazmulhsn.me
