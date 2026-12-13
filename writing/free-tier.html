@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Running JachAI for free, and how many people it can hold · Nazmul Hasan</title>
+<meta name="description" content="Every part of JachAI runs on a free tier: hosting, database, Redis, email and AI. What I changed to make that work, and an honest estimate of how many people it can serve.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Running JachAI for free, and how many people it can hold">
+<meta property="og:description" content="Hosting, database, Redis, email and AI, all on free tiers. What had to change, and where the limits are.">
+<meta property="og:url" content="https://nazmulhsn.me/writing/free-tier.html">
+<meta property="og:image" content="https://nazmulhsn.me/assets/work/jachai-home.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nazmulhsn.me/writing/free-tier.html">
+<meta name="theme-color" content="#0B0C11">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0C11'/%3E%3Cpath d='M18 46V18h6l16 20V18h6v28h-6L24 26v20z' fill='%23FFB547'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+  :root{
+    --bg:#0B0C11; --card:#13151D; --card-2:#191C27; --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.16);
+    --text:#EEF0F5; --muted:#9AA0AF; --dim:#697080; --amber:#FFB547; --ok:#3DD68C;
+    --head:rgba(11,12,17,.82);
+    --display:'Bricolage Grotesque','Segoe UI',sans-serif; --serif:'Instrument Serif','Times New Roman',serif;
+    --sans:'Geist','Segoe UI',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,Consolas,monospace;
+    color-scheme:dark;
+  }
+  [data-theme="light"]{
+    --bg:#F6F4EF; --card:#FFFFFF; --card-2:#EFECE5; --line:rgba(0,0,0,.08); --line-2:rgba(0,0,0,.16);
+    --text:#16181F; --muted:#545A68; --dim:#6E7482; --amber:#B86E00; --ok:#1F9D5C; --head:rgba(246,244,239,.85);
+    color-scheme:light;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ background:var(--bg); color:var(--text); font-family:var(--sans); font-size:17px; line-height:1.7; -webkit-font-smoothing:antialiased; }
+  a{ color:inherit; }
+  ::selection{ background:var(--amber); color:var(--bg); }
+  :focus-visible{ outline:2px solid var(--amber); outline-offset:3px; border-radius:6px; }
+  header{ position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+  .bar{ width:min(1080px, 100% - 40px); margin-inline:auto; height:58px; display:flex; align-items:center; justify-content:space-between; }
+  .logo{ font-family:var(--display); font-weight:800; font-size:17px; letter-spacing:-.02em; text-decoration:none; display:flex; align-items:center; gap:10px; }
+  .logo i{ width:9px; height:9px; border-radius:50%; background:var(--amber); display:block; }
+  .back{ font-size:14px; color:var(--muted); text-decoration:none; }
+  .back:hover{ color:var(--amber); }
+  article{ width:min(720px, 100% - 40px); margin:0 auto; padding:56px 0 72px; }
+  .kicker{ font-family:var(--mono); font-size:13px; color:var(--muted); }
+  h1{ margin-top:12px; font-family:var(--display); font-weight:800; font-size:clamp(32px,5vw,48px); line-height:1.08; letter-spacing:-.035em; }
+  h1 em{ font-family:var(--serif); font-weight:400; color:var(--amber); }
+  .dek{ margin-top:14px; font-size:19px; color:var(--muted); }
+  .facts{ margin:28px 0 8px; display:grid; grid-template-columns:repeat(4,1fr); border-block:1px solid var(--line); }
+  .facts div{ padding:14px 0; }
+  .facts b{ display:block; font-family:var(--display); font-weight:800; font-size:24px; letter-spacing:-.03em; line-height:1.1; }
+  .facts span{ font-size:13px; color:var(--muted); }
+  h2{ margin-top:48px; font-family:var(--display); font-weight:800; font-size:26px; letter-spacing:-.025em; line-height:1.2; }
+  h3{ margin-top:28px; font-size:18px; font-weight:600; letter-spacing:-.01em; }
+  p, ul, ol{ margin-top:14px; }
+  p, li{ color:var(--muted); }
+  b, strong{ color:var(--text); font-weight:600; }
+  ul, ol{ padding-left:22px; }
+  li{ margin-top:6px; }
+  code{ font-family:var(--mono); font-size:.86em; color:var(--text); background:var(--card-2); border:1px solid var(--line); border-radius:6px; padding:1px 6px; }
+  .commit{ font-family:var(--mono); font-size:13.5px; color:var(--text); }
+  blockquote{ margin-top:16px; padding:12px 16px; border-left:2px solid var(--amber); background:var(--card); border-radius:0 10px 10px 0; font-family:var(--mono); font-size:13.5px; color:var(--text); line-height:1.6; }
+  .timeline{ list-style:none; padding:0; margin-top:18px; border-left:1px solid var(--line-2); }
+  .timeline li{ position:relative; padding:0 0 18px 22px; margin:0; }
+  .timeline li::before{ content:""; position:absolute; left:-5px; top:9px; width:9px; height:9px; border-radius:50%; background:var(--bg); border:2px solid var(--amber); }
+  .timeline .when{ display:block; font-family:var(--mono); font-size:12.5px; color:var(--amber); }
+  figure{ margin-top:22px; border:1px solid var(--line-2); border-radius:14px; overflow:hidden; }
+  figure img{ display:block; width:100%; height:auto; }
+  figcaption{ padding:10px 14px; font-size:13.5px; color:var(--dim); border-top:1px solid var(--line); }
+  .end{ margin-top:48px; padding:20px 22px; border:1px solid var(--line-2); border-radius:14px; background:var(--card); }
+  .end p{ margin-top:6px; }
+  .end a{ color:var(--text); font-weight:600; text-decoration-color:var(--amber); text-underline-offset:3px; }
+  footer{ border-top:1px solid var(--line); padding:22px 0 30px; color:var(--dim); font-size:13.5px; }
+  footer div{ width:min(1080px, 100% - 40px); margin-inline:auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  @media (max-width:640px){ .facts{ grid-template-columns:1fr 1fr; } body{ font-size:16px; } }
+  table{ width:100%; margin-top:16px; border-collapse:collapse; font-size:14.5px; }
+  th, td{ text-align:left; vertical-align:top; padding:10px 12px 10px 0; border-bottom:1px solid var(--line); color:var(--muted); }
+  th{ font-family:var(--mono); font-size:12px; font-weight:500; color:var(--dim); }
+  td b{ color:var(--text); }
+  .note{ margin-top:16px; padding:12px 16px; border:1px dashed var(--line-2); border-radius:10px; font-size:14.5px; }
+  .sources{ margin-top:40px; font-size:13.5px; }
+  .sources li{ color:var(--dim); }
+  @media (max-width:640px){ table{ font-size:13.5px; } }
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="../index.html"><i></i>Nazmul Hasan</a><a class="back" href="../index.html#writing">← All work</a></div></header>
+
+<article>
+  <p class="kicker">Build log · December 2026 · 8 min read</p>
+  <h1>Running JachAI <em>for free,</em> and how many people it can hold</h1>
+  <p class="dek">JachAI pays for nothing. The server, the database, Redis, email and both AI models all run on free tiers. That decided more of the design than any feature did. Here is what I changed to make it fit, and an honest estimate of how far it goes.</p>
+
+  <div class="facts">
+    <div><b>512 MB</b><span>RAM for the app</span></div>
+    <div><b>0.1</b><span>of one CPU</span></div>
+    <div><b>512 MB</b><span>for all data</span></div>
+    <div><b>100</b><span>emails a day</span></div>
+  </div>
+
+  <h2>The free stack</h2>
+  <table>
+    <tr><th>Part</th><th>Service</th><th>The free limit that matters</th></tr>
+    <tr><td><b>App server</b></td><td>Render web service, Singapore</td><td>512 MB RAM, 0.1 CPU, sleeps after 15 idle minutes, 750 hours a month</td></tr>
+    <tr><td><b>Database</b></td><td>MongoDB Atlas free cluster, Singapore</td><td>512 MB total, 100 operations per second, 500 connections</td></tr>
+    <tr><td><b>Redis</b></td><td>Render Key Value</td><td>Small and not durable, so it only counts and caches</td></tr>
+    <tr><td><b>Email</b></td><td>Resend</td><td>100 emails a day, 3,000 a month</td></tr>
+    <tr><td><b>AI</b></td><td>Gemini for drafts, Groq for the tutor</td><td>Free API keys with daily request limits</td></tr>
+  </table>
+
+  <h2>What had to change</h2>
+
+  <h3>One app, not microservices</h3>
+  <p>With 750 free hours a month and one sleeping instance, every extra service is another cold start and another bill waiting to happen. JachAI is one Spring Boot process with a package per module. The boundaries are clear enough to split later, and there is only one thing to deploy and debug.</p>
+
+  <h3>A JVM tuned for a tenth of a CPU</h3>
+  <p>Java's defaults assume a real machine. On 0.1 CPU, the JIT compiler and the garbage collector compete with requests, so the first minute after a wake-up felt frozen. The Dockerfile now sets three options:</p>
+  <blockquote>-XX:MaxRAMPercentage=75.0 -XX:TieredStopAtLevel=1 -XX:+UseSerialGC</blockquote>
+  <p>That means: use most of the 512 MB, compile only with the fast C1 compiler, and use one garbage-collector thread. Less background work means the CPU goes to people's requests.</p>
+
+  <h3>Living with sleep</h3>
+  <ul>
+    <li>A free service sleeps after 15 quiet minutes and takes about a minute to wake. The page now <b>says the server is waking up</b> instead of showing a blank wait.</li>
+    <li>The MongoDB pool keeps <b>a minimum of two connections</b> open, and the health check pings the database, so the first query after a wake-up does not also pay for a new TLS handshake.</li>
+    <li>Free builds failed with HTTP 429 from Maven Central. The build now goes through a mirror with retries and skips compiling tests it would throw away.</li>
+  </ul>
+
+  <h3>No disk, so images had to get small</h3>
+  <p>Render's free disk is wiped on every restart, redeploy or sleep. Uploaded files cannot live there, and paying for object storage was not an option. So images live in MongoDB, and they have to be small enough not to eat the 512 MB:</p>
+  <ul>
+    <li><b>Profile pictures:</b> uploads up to 5 MB are accepted. The server shrinks them to <b>256 px</b> on the longest side, flattens them onto white, re-encodes them as JPEG, and rejects anything still over <b>120 KB</b>. That is one small document per user.</li>
+    <li><b>Certificate logos and signatures:</b> PNG or JPEG, at most <b>64 KiB</b> and 1200 px a side, and at most 10 new designs per organization per month.</li>
+    <li>The server does the resizing, not the browser, so nobody can skip it.</li>
+  </ul>
+
+  <h3>Keeping the database under 512 MB</h3>
+  <ul>
+    <li>A platform storage panel adds up data and index size, and it <b>warns at 400 MB</b>, which leaves room to act before Atlas stops accepting writes.</li>
+    <li>Data that should not live forever expires through TTL indexes. Unverified accounts are removed after 7 days, and practice sessions after 90.</li>
+    <li>Redis holds nothing that matters. MongoDB is the only source of truth, so losing Redis loses counters, not records.</li>
+  </ul>
+
+  <h3>Email through the one open port</h3>
+  <p>Render's free tier blocks outbound SMTP on ports 25, 465 and 587, so the Gmail setup that worked locally could never send from the server. Mail now goes through Resend on <b>port 2587</b>, which is not blocked. Every message goes into an outbox with bounded retries. The UI says <i>queued</i> until a message is actually delivered.</p>
+
+  <h3>AI on free keys</h3>
+  <ul>
+    <li>Question drafts use Gemini. If it is slow or down, a circuit breaker <b>falls back to Groq</b>.</li>
+    <li>Every user and organization has a daily AI allowance, reserved atomically in Redis. A failed generation gives the allowance back.</li>
+    <li>AI never grades an exam, so a provider outage never blocks a test.</li>
+  </ul>
+
+  <h2>So how many people can it hold?</h2>
+  <p class="note"><b>These are estimates, not measurements.</b> I have not load-tested JachAI yet. The numbers below come from the published free limits and from what one request costs. Treat them as a starting point for a real test.</p>
+
+  <h3>The CPU runs out first</h3>
+  <p>A typical JachAI request checks a token, reads or writes MongoDB and returns JSON. On a full CPU core that is roughly 10 to 20 ms of work. With a tenth of a core, the server can sustain only about <b>5 to 10 requests a second</b>.</p>
+  <p>During a test, a student's browser saves answers now and then, about once every 30 seconds. That works out to well over a hundred people steadily taking a test. The hard moment is the start: when a whole class presses <i>Start</i> in the same minute, every browser loads the test at once. Allowing for that spike, a realistic number is <b>one class of about 30 to 60 people taking a test at the same time</b>.</p>
+
+  <h3>The database has room</h3>
+  <p>100 operations a second is about ten times what the CPU can produce, so Atlas is not the first limit. Storage is generous for this kind of data. At an assumed 5 KB per attempt, the 400 MB warning line is around <b>80,000 attempts</b>, and profile pictures for a thousand users take only a few megabytes.</p>
+
+  <h3>Email is the tightest daily limit</h3>
+  <p>100 emails a day covers every verification link, password reset, invitation and result notice. A class of 60 that signs up and gets results on the same day uses more than all of it. In practice, that means <b>about 100 new people a day</b>, and email is the first thing to pay for.</p>
+
+  <h3>Sleep and hours</h3>
+  <p>750 free hours a month keeps exactly one service awake for a whole month, which is why there is only one. The first visitor after a quiet spell still waits about a minute.</p>
+
+  <table>
+    <tr><th>Limit</th><th>Comfortable load</th><th>First thing to upgrade</th></tr>
+    <tr><td><b>0.1 CPU</b></td><td>One class of 30 to 60 at once</td><td>A paid instance with a full CPU</td></tr>
+    <tr><td><b>100 emails a day</b></td><td>About 100 new people a day</td><td>A paid email plan</td></tr>
+    <tr><td><b>512 MB of data</b></td><td>Tens of thousands of attempts</td><td>Not needed for a long time</td></tr>
+    <tr><td><b>Sleep</b></td><td>Fine for demos, slow first visit</td><td>Any always-on instance</td></tr>
+  </table>
+
+  <h2>What free is good for</h2>
+  <p>For a course project, a class, or a small hiring round, the free stack is enough, and building inside it taught me more than a big server would have. Every limit forced a decision: shrink the images, keep one process, say what is happening instead of hanging, and never trust a cache with real data.</p>
+  <p>The next step is to replace my estimates with numbers. A load test with a tool like k6, against a copy of the app on the same free tier, would show where it really bends.</p>
+
+  <div class="end">
+    <b>Read more</b>
+    <p><a href="jachai.html">Building JachAI: what kept breaking</a> · <a href="https://jachai.nazmulhsn.me" target="_blank" rel="noopener">Live demo</a> · <a href="https://github.com/Nazmul142965/jachAI" target="_blank" rel="noopener">Source</a></p>
+  </div>
+
+  <div class="sources">
+    <b>Free-tier limits, checked December 2026</b>
+    <ul>
+      <li><a href="https://render.com/docs/free" target="_blank" rel="noopener">Render: Deploy for Free</a></li>
+      <li><a href="https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/" target="_blank" rel="noopener">MongoDB Atlas: Free cluster limitations</a></li>
+      <li><a href="https://resend.com/docs/knowledge-base/account-quotas-and-limits" target="_blank" rel="noopener">Resend: Account quotas and limits</a></li>
+    </ul>
+  </div>
+</article>
+
+<footer><div><span>© 2026 · Dhaka, Bangladesh</span><span>Designed and built by Nazmul Hasan</span></div></footer>
+</body>
+</html>

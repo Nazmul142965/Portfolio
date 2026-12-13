@@ -207,6 +207,7 @@
 
   /* ---------- writing ---------- */
   .writing{ margin-top:28px; padding:16px 18px; border:1px solid var(--line-2); transition:border-color .15s; border-radius:12px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .writing + .writing{ margin-top:10px; }
   a.writing:hover{ border-color:var(--amber); } a.writing:hover .soon{ color:var(--amber); border-color:var(--amber); }
   .writing b{ font-weight:600; font-size:15px; }
   .writing span{ font-size:13.5px; color:var(--muted); }
@@ -602,6 +603,10 @@ BinarySearchTree · BinarySearch</pre></div>
       <a class="writing" id="writing" href="writing/jachai.html">
         <div><b>Writing · Building JachAI: what kept breaking, and what I changed</b><br><span>440 commits in 27 days: the timeline, the bugs that came back, and how I directed three AI coding assistants.</span></div>
         <span class="soon">Read · 7 min</span>
+      </a>
+      <a class="writing" href="writing/free-tier.html">
+        <div><b>Writing · Running JachAI for free, and how many people it can hold</b><br><span>Hosting, database, Redis, email and AI on free tiers: what had to change, and where the limits are.</span></div>
+        <span class="soon">Read · 8 min</span>
       </a>
     </div>
   </section>
