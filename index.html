@@ -152,7 +152,7 @@
   .logs img{ width:100%; aspect-ratio:16/10; object-fit:cover; }
   .logs span{ display:block; padding:8px 11px 10px; font-size:13px; font-weight:500; line-height:1.3; }
   .logs-foot{ margin-top:12px; font-size:13.5px; color:var(--muted); }
-  .pick{ margin-top:16px; padding:16px 18px; border:1px solid var(--line-2); border-left:2px solid var(--amber); border-radius:12px; background:var(--card); }
+  .pick{ margin-top:28px; padding:16px 18px; border:1px solid var(--line-2); border-left:2px solid var(--amber); border-radius:12px; background:var(--card); }
   .pick-tag{ font-family:var(--mono); font-size:11.5px; color:var(--amber); }
   .pick h4{ margin-top:4px; font-family:var(--display); font-weight:700; font-size:17px; letter-spacing:-.02em; }
   .pick p:not(.pick-tag){ margin-top:6px; font-size:14px; color:var(--muted); }
@@ -222,7 +222,8 @@
   .msg-foot{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
   .msg-status{ font-size:13.5px; color:var(--muted); }
   .msg-status.ok{ color:var(--ok); } .msg-status.err{ color:#E5484D; }
-  .contact{ align-items:start; }
+  .msg.full{ grid-column:1 / -1; margin-top:0; padding-top:28px; border-top:1px solid var(--line); }
+  .msg.full .msg-row{ grid-template-columns:1fr 1fr; }
 
   footer{ border-top:1px solid var(--line); padding:22px 0 30px; color:var(--dim); font-size:13.5px; }
   footer .wrap{ display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
@@ -253,7 +254,7 @@
     .status{ margin-top:0; }
     .nums div{ padding:12px 18px 12px 0; margin-right:18px; }
     .logs{ grid-template-columns:1fr 1fr; } .logs li:nth-child(3){ display:none; }
-    .contact{ padding:22px; } .msg-row{ grid-template-columns:1fr; }
+    .contact{ padding:22px; } .msg-row, .msg.full .msg-row{ grid-template-columns:1fr; }
     .stack div{ grid-template-columns:1fr; gap:2px; } .topics div{ grid-template-columns:1fr; gap:4px; }
     .case-body{ padding:22px; } .case-steps div{ grid-template-columns:1fr; gap:2px; }
     .flow{ grid-template-columns:1fr; } .flow li{ border-right:none; border-bottom:1px solid var(--line); } .flow li:last-child{ border-bottom:none; }
@@ -586,16 +587,16 @@ BinarySearchTree · BinarySearch</pre></div>
             <div><dt>Languages and data</dt><dd><ul><li><a href="https://github.com/Nazmul142965/Things-I-learned/tree/main/java" target="_blank" rel="noopener">Java</a></li><li><a href="https://github.com/Nazmul142965/Things-I-learned/tree/main/Golang" target="_blank" rel="noopener">Go</a></li><li><a href="https://github.com/Nazmul142965/Things-I-learned/tree/main/SQL" target="_blank" rel="noopener">SQL</a></li></ul></dd></div>
             <div><dt>Graphics</dt><dd><ul><li><a href="https://github.com/Nazmul142965/Things-I-learned/tree/main/Graphics%20And%20Animation" target="_blank" rel="noopener">OpenGL and animation</a></li></ul></dd></div>
           </dl>
-          <article class="pick">
+          <p class="logs-foot"><a class="tlink" href="https://github.com/Nazmul142965/Things-I-learned" target="_blank" rel="noopener">Open the whole repo</a></p>
+        </div>
+      </div>
+      <article class="pick">
             <p class="pick-tag">From the networking folder</p>
             <h4>Resilient messaging over raw sockets</h4>
             <p>A Java client and a multi-threaded server that speak a length-prefixed protocol (<code>5:hello</code>). The server breaks one reply in five on purpose: it cuts messages short, lies about the length, garbles a character or hangs up early. The client reads the header, keeps reading until it has every promised character, and reports truncated, malformed or dropped replies instead of crashing.</p>
             <ul class="chips"><li>Java</li><li>TCP sockets</li><li>Threads</li><li>Fault injection</li></ul>
             <div class="links"><a href="https://github.com/Nazmul142965/Things-I-learned/tree/main/Networking/ResilientMessagingApp" target="_blank" rel="noopener">Read the code</a></div>
           </article>
-          <p class="logs-foot"><a class="tlink" href="https://github.com/Nazmul142965/Things-I-learned" target="_blank" rel="noopener">Open the whole repo</a></p>
-        </div>
-      </div>
       <!-- Writing: swap this block for a post list once the first posts are out -->
       <div class="writing" id="writing">
         <div><b>Writing</b><br><span>Short write-ups on backend design and the things I build.</span></div>
@@ -612,7 +613,14 @@ BinarySearchTree · BinarySearch</pre></div>
           <h2>Let's <em>talk</em></h2>
           <p class="sub">Looking for an internship or a junior backend role. Send a note and I'll reply by email.</p>
           <a class="mail" href="mailto:afnannazmul@gmail.com">afnannazmul@gmail.com</a>
-          <form class="msg" id="msgForm" novalidate>
+        </div>
+        <div class="links-col">
+          <a href="https://github.com/Nazmul142965" target="_blank" rel="noopener">GitHub <small>Nazmul142965</small></a>
+          <a href="https://www.linkedin.com/in/nazmul-hasan-2881562bb/" target="_blank" rel="noopener">LinkedIn <small>Nazmul Hasan</small></a>
+          <a href="https://leetcode.com/u/Nazmul14296/" target="_blank" rel="noopener">LeetCode <small>Nazmul14296</small></a>
+          <a href="Nazmul_Hasan.pdf" target="_blank" rel="noopener">Resume <small>Open the PDF</small></a>
+        </div>
+          <form class="msg full" id="msgForm" novalidate>
             <!-- Paste the Web3Forms access key below. Until then the form opens the visitor's email app instead. -->
             <input type="hidden" name="access_key" value="">
             <input type="hidden" name="subject" value="New message from nazmulhsn.me">
@@ -624,13 +632,6 @@ BinarySearchTree · BinarySearch</pre></div>
             <label><span>Message</span><textarea name="message" rows="4" required maxlength="3000"></textarea></label>
             <div class="msg-foot"><button class="btn amber" type="submit">Send message</button><p class="msg-status" id="msgStatus" role="status" aria-live="polite"></p></div>
           </form>
-        </div>
-        <div class="links-col">
-          <a href="https://github.com/Nazmul142965" target="_blank" rel="noopener">GitHub <small>Nazmul142965</small></a>
-          <a href="https://www.linkedin.com/in/nazmul-hasan-2881562bb/" target="_blank" rel="noopener">LinkedIn <small>Nazmul Hasan</small></a>
-          <a href="https://leetcode.com/u/Nazmul14296/" target="_blank" rel="noopener">LeetCode <small>Nazmul14296</small></a>
-          <a href="Nazmul_Hasan.pdf" target="_blank" rel="noopener">Resume <small>Open the PDF</small></a>
-        </div>
       </div>
     </div>
   </section>
