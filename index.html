@@ -9,10 +9,10 @@
 <meta property="og:title" content="Nazmul Hasan — Software Engineer">
 <meta property="og:description" content="Backends in Java, Spring Boot and Go, applied AI, and the systems underneath.">
 <meta property="og:url" content="https://nazmulhsn.me/">
-<meta property="og:image" content="https://nazmulhsn.me/assets/portrait.jpg">
-<meta property="og:image:alt" content="Portrait of Nazmul Hasan">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://nazmulhsn.me/assets/portrait.jpg">
+<meta property="og:image" content="https://nazmulhsn.me/assets/preview.png">
+<meta property="og:image:alt" content="Nazmul Hasan portfolio home page">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nazmulhsn.me/assets/preview.png">
 <link rel="canonical" href="https://nazmulhsn.me/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Nazmul Hasan","jobTitle":"Software Engineer","url":"https://nazmulhsn.me/","image":"https://nazmulhsn.me/assets/portrait.jpg","address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"},"knowsAbout":["Java","Spring Boot","Go","MongoDB","Docker","Applied AI"],"sameAs":["https://github.com/Nazmul142965","https://www.linkedin.com/in/nazmul-hasan-2881562bb/","https://leetcode.com/u/Nazmul14296/"]}
@@ -22,13 +22,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <style>
   :root{
     --bg:#0B0C11; --card:#13151D; --card-2:#191C27; --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.16);
     --text:#EEF0F5; --muted:#9AA0AF; --dim:#697080; --amber:#FFB547; --amber-soft:rgba(255,181,71,.12); --ok:#3DD68C; --sky:#7CC4FF;
     --display:'Bricolage Grotesque','Segoe UI',sans-serif; --serif:'Instrument Serif','Times New Roman',serif;
     --sans:'Geist','Segoe UI',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,Consolas,monospace;
+    --head:rgba(11,12,17,.82); --tint:rgba(255,255,255,.06); --tint-2:rgba(255,255,255,.02);
     color-scheme:dark;
+  }
+  [data-theme="light"]{
+    --bg:#F6F4EF; --card:#FFFFFF; --card-2:#EFECE5; --line:rgba(0,0,0,.08); --line-2:rgba(0,0,0,.16);
+    --text:#16181F; --muted:#545A68; --dim:#6E7482; --amber:#B86E00; --amber-soft:rgba(184,110,0,.10); --ok:#1F9D5C; --sky:#2B7BC0;
+    --head:rgba(246,244,239,.85); --tint:rgba(0,0,0,.05); --tint-2:rgba(0,0,0,.02);
+    color-scheme:light;
   }
   *{ box-sizing:border-box; margin:0; padding:0; }
   html{ scroll-behavior:smooth; scroll-padding-top:76px; }
@@ -36,26 +44,26 @@
   a{ color:inherit; text-decoration:none; }
   img{ display:block; max-width:100%; height:auto; }
   button{ font:inherit; color:inherit; }
-  ::selection{ background:var(--amber); color:#0B0C11; }
+  ::selection{ background:var(--amber); color:var(--bg); }
   :focus-visible{ outline:2px solid var(--amber); outline-offset:3px; border-radius:6px; }
   .wrap{ width:min(1080px, 100% - 40px); margin-inline:auto; }
   .skip{ position:absolute; left:-999px; top:8px; background:var(--amber); color:#0B0C11; padding:8px 14px; border-radius:8px; font-weight:600; z-index:99; }
   .skip:focus{ left:8px; }
 
   /* ---------- nav ---------- */
-  header{ position:sticky; top:0; z-index:60; background:rgba(11,12,17,.82); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+  header{ position:sticky; top:0; z-index:60; background:var(--head); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
   .bar{ height:58px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
   .logo{ font-family:var(--display); font-weight:800; font-size:17px; letter-spacing:-.02em; display:flex; align-items:center; gap:10px; }
   .logo i{ width:9px; height:9px; border-radius:50%; background:var(--amber); display:block; }
   nav ul{ display:flex; gap:2px; list-style:none; }
   nav a{ padding:7px 12px; border-radius:8px; font-size:14px; font-weight:500; color:var(--muted); transition:color .15s, background .15s; }
-  nav a:hover, nav a.on{ color:var(--text); background:rgba(255,255,255,.06); }
+  nav a:hover, nav a.on{ color:var(--text); background:var(--tint); }
   .bar-r{ display:flex; align-items:center; gap:12px; }
   .clock{ font-family:var(--mono); font-size:12.5px; color:var(--muted); display:inline-flex; align-items:center; gap:8px; padding:5px 12px; border:1px solid var(--line-2); border-radius:999px; }
   .clock i{ width:6px; height:6px; border-radius:50%; background:var(--ok); }
   .btn{ display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:999px; font-weight:600; font-size:14px; border:1px solid var(--line-2); background:transparent; cursor:pointer; transition:transform .15s, border-color .15s, background .15s; }
   .btn:hover{ transform:translateY(-2px); border-color:var(--amber); }
-  .btn.amber{ background:var(--amber); color:#0B0C11; border-color:var(--amber); }
+  .btn.amber{ background:var(--amber); color:var(--bg); border-color:var(--amber); }
   .btn.sm{ padding:7px 15px; font-size:13.5px; }
   .btn svg{ width:15px; height:15px; }
   .tlink{ font-size:14px; color:var(--muted); border-bottom:1px solid var(--line-2); padding-bottom:1px; transition:color .15s, border-color .15s; }
@@ -153,9 +161,56 @@
   .mail:hover{ color:var(--amber); }
   .contact p.sub{ margin-top:10px; color:var(--muted); font-size:15px; max-width:30em; }
   .links-col{ display:grid; gap:8px; }
-  .links-col a{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:11px 16px; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.02); font-size:14.5px; font-weight:500; transition:border-color .15s, transform .15s; }
+  .links-col a{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:11px 16px; border:1px solid var(--line); border-radius:12px; background:var(--tint-2); font-size:14.5px; font-weight:500; transition:border-color .15s, transform .15s; }
   .links-col a:hover{ border-color:var(--amber); transform:translateX(3px); }
   .links-col small{ color:var(--dim); font-size:12.5px; font-weight:400; }
+
+  /* ---------- theme toggle ---------- */
+  .theme{ width:34px; height:34px; display:inline-grid; place-items:center; border-radius:50%; border:1px solid var(--line-2); background:transparent; cursor:pointer; color:var(--muted); transition:color .15s, border-color .15s; }
+  .theme:hover{ color:var(--amber); border-color:var(--amber); }
+  .theme svg{ width:16px; height:16px; }
+  .theme .sun{ display:none; }
+  [data-theme="light"] .theme .sun{ display:block; } [data-theme="light"] .theme .moon{ display:none; }
+
+  /* ---------- case study ---------- */
+  .case{ border:1px solid var(--line-2); border-radius:20px; background:var(--card); overflow:hidden; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); }
+  .case-media{ display:block; background:var(--card-2); border-right:1px solid var(--line); }
+  .case-media img{ width:100%; height:100%; object-fit:cover; object-position:top left; }
+  .case-body{ padding:28px 30px; }
+  .case-body h3{ font-family:var(--display); font-weight:700; font-size:22px; letter-spacing:-.02em; }
+  .case-steps{ margin-top:16px; display:grid; gap:14px; }
+  .case-steps div{ display:grid; grid-template-columns:96px 1fr; gap:14px; }
+  .case-steps dt{ font-family:var(--mono); font-size:12.5px; color:var(--amber); padding-top:2px; }
+  .case-steps dd{ font-size:14.5px; color:var(--muted); }
+  .case-steps dd b{ color:var(--text); font-weight:600; }
+
+  /* ---------- process ---------- */
+  .flow{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; border:1px solid var(--line); border-radius:16px; overflow:hidden; counter-reset:step; }
+  .flow li{ padding:20px 20px 22px; border-right:1px solid var(--line); background:var(--card); counter-increment:step; }
+  .flow li:last-child{ border-right:none; }
+  .flow li::before{ content:"0" counter(step); font-family:var(--mono); font-size:12px; color:var(--amber); }
+  .flow h3{ margin-top:6px; font-family:var(--display); font-weight:700; font-size:18px; letter-spacing:-.02em; }
+  .flow p{ margin-top:6px; font-size:14px; color:var(--muted); }
+  .flow .tools{ margin-top:12px; font-family:var(--mono); font-size:11.5px; color:var(--text); }
+
+  /* ---------- writing ---------- */
+  .writing{ margin-top:28px; padding:16px 18px; border:1px dashed var(--line-2); border-radius:12px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .writing b{ font-weight:600; font-size:15px; }
+  .writing span{ font-size:13.5px; color:var(--muted); }
+  .writing .soon{ font-family:var(--mono); font-size:11.5px; padding:2px 9px; border-radius:999px; border:1px solid var(--line-2); color:var(--muted); }
+
+  /* ---------- message form ---------- */
+  .msg{ margin-top:24px; display:grid; gap:12px; }
+  .msg-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .msg label{ display:grid; gap:5px; }
+  .msg label span{ font-family:var(--mono); font-size:12px; color:var(--muted); }
+  .msg input, .msg textarea{ font:inherit; font-size:15px; color:var(--text); background:var(--bg); border:1px solid var(--line-2); border-radius:10px; padding:10px 12px; resize:vertical; transition:border-color .15s; }
+  .msg input:focus, .msg textarea:focus{ outline:none; border-color:var(--amber); }
+  .msg .hp{ position:absolute; left:-9999px; }
+  .msg-foot{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .msg-status{ font-size:13.5px; color:var(--muted); }
+  .msg-status.ok{ color:var(--ok); } .msg-status.err{ color:#E5484D; }
+  .contact{ align-items:start; }
 
   footer{ border-top:1px solid var(--line); padding:22px 0 30px; color:var(--dim); font-size:13.5px; }
   footer .wrap{ display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
@@ -173,6 +228,8 @@
     .detail p{ color:var(--muted); font-size:14.5px; }
     .beyond, .contact{ grid-template-columns:1fr; }
     .stack{ grid-template-columns:1fr; }
+    .case{ grid-template-columns:1fr; } .case-media{ border-right:none; border-bottom:1px solid var(--line); aspect-ratio:16/10; }
+    .flow{ grid-template-columns:1fr 1fr; } .flow li:nth-child(2){ border-right:none; } .flow li:nth-child(-n+2){ border-bottom:1px solid var(--line); }
     nav{ display:none; }
     .clock{ display:none; }
   }
@@ -184,8 +241,10 @@
     .status{ margin-top:0; }
     .nums div{ padding:12px 18px 12px 0; margin-right:18px; }
     .logs{ grid-template-columns:1fr 1fr; } .logs li:nth-child(3){ display:none; }
-    .contact{ padding:22px; }
+    .contact{ padding:22px; } .msg-row{ grid-template-columns:1fr; }
     .stack div{ grid-template-columns:1fr; gap:2px; }
+    .case-body{ padding:22px; } .case-steps div{ grid-template-columns:1fr; gap:2px; }
+    .flow{ grid-template-columns:1fr; } .flow li{ border-right:none; border-bottom:1px solid var(--line); } .flow li:last-child{ border-bottom:none; }
     .bar-r .btn.sm{ display:inline-flex; }
   }
   @media (prefers-reduced-motion: reduce){
@@ -203,12 +262,15 @@
     <nav aria-label="Primary">
       <ul>
         <li><a href="#work">Work</a></li>
+        <li><a href="#case">Case study</a></li>
         <li><a href="#stack">Stack</a></li>
+        <li><a href="#process">Process</a></li>
         <li><a href="#beyond">Beyond</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
     <div class="bar-r">
+      <button class="theme" id="themeBtn" type="button" aria-label="Switch to light theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <span class="clock" title="Local time in Dhaka"><i></i>Dhaka <span id="dhakaTime">--:--</span></span>
       <a class="btn amber sm" href="Nazmul_Hasan.pdf" target="_blank" rel="noopener">Resume</a>
     </div>
@@ -435,6 +497,26 @@ BinarySearchTree · BinarySearch</pre></div>
     </div>
   </section>
 
+  <!-- CASE STUDY -->
+  <section id="case">
+    <div class="wrap">
+      <div class="sec-head"><h2>Case study: <em>JachAI</em></h2><p>How the flagship project came together.</p></div>
+      <article class="case">
+        <a class="case-media" href="https://jachai.nazmulhsn.me" target="_blank" rel="noopener" aria-label="Open the JachAI live demo"><img src="assets/work/jachai-home.webp" alt="JachAI sign-in page with six one-click demo roles" width="1280" height="800" loading="lazy"></a>
+        <div class="case-body">
+          <h3>Online tests people can trust</h3>
+          <dl class="case-steps">
+            <div><dt>Problem</dt><dd>Schools, training centres and hiring teams need online tests that can't be gamed and certificates that can't be faked.</dd></div>
+            <div><dt>Decisions</dt><dd>The <b>server keeps the clock and the records</b>, so the browser can't change the time or the score. <b>AI drafts questions, a human approves them</b> before any student sees one. Every certificate has a <b>public verification</b> check.</dd></div>
+            <div><dt>Built with</dt><dd><b>Java 21</b>, <b>Spring Boot</b>, <b>MongoDB</b>, <b>Redis</b>, shipped in <b>Docker</b>.</dd></div>
+            <div><dt>Proof</dt><dd><b>733 Java tests</b> and <b>176 browser checks</b>. Six one-click demo roles, so you can try it without signing up.</dd></div>
+          </dl>
+          <div class="links"><a href="https://jachai.nazmulhsn.me" target="_blank" rel="noopener">Try the live demo</a><a href="https://github.com/Nazmul142965/jachAI" target="_blank" rel="noopener">Read the source</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- STACK -->
   <section id="stack">
     <div class="wrap">
@@ -449,6 +531,19 @@ BinarySearchTree · BinarySearch</pre></div>
         <div><dt>Systems</dt><dd><b>OpenGL</b>, sockets, operating systems, embedded, assembly</dd></div>
       </dl>
       <p class="stack-note">Day to day: IntelliJ IDEA, VS Code and Cursor. Claude Code for agentic refactors and reviews, GitHub Copilot for inline completions, Claude, GPT and NotebookLM for research and drafting. I read, test and own every line they write.</p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head"><h2>How I <em>work</em></h2><p>AI speeds up each step. I still read, test and own the result.</p></div>
+      <ol class="flow">
+        <li><h3>Plan</h3><p>Read the problem, sketch the data model and the API before writing code.</p><p class="tools">NotebookLM · Claude · GPT</p></li>
+        <li><h3>Build</h3><p>Write the service in small steps, with completions handling the boilerplate.</p><p class="tools">IntelliJ IDEA · Cursor · Copilot</p></li>
+        <li><h3>Review</h3><p>Agentic refactors and reviews, then tests to prove nothing broke.</p><p class="tools">Claude Code · JUnit</p></li>
+        <li><h3>Ship</h3><p>Package it, deploy it, and keep a live demo anyone can open.</p><p class="tools">Docker · Render · Vercel</p></li>
+      </ol>
     </div>
   </section>
 
@@ -475,6 +570,11 @@ BinarySearchTree · BinarySearch</pre></div>
           <p class="logs-foot">Notes from circuits to 3D, kept in one repo. <a class="tlink" href="https://github.com/Nazmul142965/Things-I-learned" target="_blank" rel="noopener">Open the notes</a></p>
         </div>
       </div>
+      <!-- Writing: swap this block for a post list once the first posts are out -->
+      <div class="writing" id="writing">
+        <div><b>Writing</b><br><span>Short write-ups on backend design and the things I build.</span></div>
+        <span class="soon">First posts soon</span>
+      </div>
     </div>
   </section>
 
@@ -486,6 +586,18 @@ BinarySearchTree · BinarySearch</pre></div>
           <h2>Let's <em>talk</em></h2>
           <p class="sub">Looking for an internship or a junior backend role. Send a note and I'll reply by email.</p>
           <a class="mail" href="mailto:afnannazmul@gmail.com">afnannazmul@gmail.com</a>
+          <form class="msg" id="msgForm" novalidate>
+            <!-- Paste the Web3Forms access key below. Until then the form opens the visitor's email app instead. -->
+            <input type="hidden" name="access_key" value="">
+            <input type="hidden" name="subject" value="New message from nazmulhsn.me">
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="msg-row">
+              <label><span>Name</span><input name="name" type="text" autocomplete="name" required maxlength="80"></label>
+              <label><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+            </div>
+            <label><span>Message</span><textarea name="message" rows="4" required maxlength="3000"></textarea></label>
+            <div class="msg-foot"><button class="btn amber" type="submit">Send message</button><p class="msg-status" id="msgStatus" role="status" aria-live="polite"></p></div>
+          </form>
         </div>
         <div class="links-col">
           <a href="https://github.com/Nazmul142965" target="_blank" rel="noopener">GitHub <small>Nazmul142965</small></a>
@@ -502,6 +614,40 @@ BinarySearchTree · BinarySearch</pre></div>
 <footer><div class="wrap"><span>© 2026 · Dhaka, Bangladesh</span><span>Designed and built by Nazmul Hasan</span></div></footer>
 
 <script>
+  // light / dark theme
+  (function(){
+    var btn = document.getElementById('themeBtn'), root = document.documentElement;
+    function label(){ btn.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'); }
+    label();
+    btn.addEventListener('click', function(){
+      var next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next; label();
+      try{ localStorage.setItem('theme', next); }catch(e){}
+    });
+  })();
+
+  // message form: Web3Forms when a key is set, otherwise the visitor's email app
+  (function(){
+    var f = document.getElementById('msgForm'), st = document.getElementById('msgStatus');
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!f.checkValidity()){ st.className = 'msg-status err'; st.textContent = 'Please fill in your name, a valid email and a message.'; return; }
+      if(f.botcheck.checked) return;
+      var key = f.access_key.value.trim();
+      if(!key){
+        var body = f.message.value + '\n\n— ' + f.name.value + ' (' + f.email.value + ')';
+        location.href = 'mailto:afnannazmul@gmail.com?subject=' + encodeURIComponent('Hello from your portfolio') + '&body=' + encodeURIComponent(body);
+        st.className = 'msg-status'; st.textContent = 'Opening your email app…'; return;
+      }
+      var btn = f.querySelector('button'); btn.disabled = true; st.className = 'msg-status'; st.textContent = 'Sending…';
+      fetch('https://api.web3forms.com/submit', { method:'POST', headers:{ 'Accept':'application/json' }, body:new FormData(f) })
+        .then(function(r){ return r.json(); })
+        .then(function(d){ if(d.success){ f.reset(); st.className = 'msg-status ok'; st.textContent = 'Thanks! I\'ll reply by email.'; } else throw 0; })
+        .catch(function(){ st.className = 'msg-status err'; st.textContent = 'Could not send. Please email me directly.'; })
+        .then(function(){ btn.disabled = false; });
+    });
+  })();
+
   // Dhaka time (the clock in the header)
   (function(){
     var el = document.getElementById('dhakaTime');

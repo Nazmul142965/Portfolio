@@ -4,7 +4,7 @@ Software engineer in Dhaka. I build backends in Java, Spring Boot and Go, work o
 
 **Live:** [nazmulhsn.me](https://nazmulhsn.me) · [nazmulhsn.vercel.app](https://nazmulhsn.vercel.app)
 
-![Portfolio preview](assets/work/jachai-home.webp)
+![Portfolio preview](assets/preview.png)
 
 ## What's inside
 
@@ -47,7 +47,7 @@ python -m http.server 8000
 ```
 index.html            the whole site
 portfolio.html        redirect to index.html (old link)
-assets/               portrait, avatar
+assets/               portrait, avatar, preview.png (README + link preview)
 assets/work/          project screenshots (WebP)
 Nazmul_Hasan.pdf      resume (linked from the site)
 Nazmul_Hasan_Resume.pdf  older resume, kept for reference
