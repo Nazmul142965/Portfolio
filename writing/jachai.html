@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building JachAI: 440 commits, three AI assistants, and what kept breaking · Nazmul Hasan</title>
+<meta name="description" content="How I built JachAI, a tests-and-certificates platform, in 27 days: the order things happened in, the bugs that came back, and how I split the work between AI coding assistants.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Building JachAI: what kept breaking, and what I changed">
+<meta property="og:description" content="440 commits in 27 days. The timeline, the bugs that came back, and how I directed three AI coding assistants.">
+<meta property="og:url" content="https://nazmulhsn.me/writing/jachai.html">
+<meta property="og:image" content="https://nazmulhsn.me/assets/work/jachai-home.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nazmulhsn.me/writing/jachai.html">
+<meta name="theme-color" content="#0B0C11">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0C11'/%3E%3Cpath d='M18 46V18h6l16 20V18h6v28h-6L24 26v20z' fill='%23FFB547'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+  :root{
+    --bg:#0B0C11; --card:#13151D; --card-2:#191C27; --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.16);
+    --text:#EEF0F5; --muted:#9AA0AF; --dim:#697080; --amber:#FFB547; --ok:#3DD68C;
+    --head:rgba(11,12,17,.82);
+    --display:'Bricolage Grotesque','Segoe UI',sans-serif; --serif:'Instrument Serif','Times New Roman',serif;
+    --sans:'Geist','Segoe UI',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,Consolas,monospace;
+    color-scheme:dark;
+  }
+  [data-theme="light"]{
+    --bg:#F6F4EF; --card:#FFFFFF; --card-2:#EFECE5; --line:rgba(0,0,0,.08); --line-2:rgba(0,0,0,.16);
+    --text:#16181F; --muted:#545A68; --dim:#6E7482; --amber:#B86E00; --ok:#1F9D5C; --head:rgba(246,244,239,.85);
+    color-scheme:light;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ background:var(--bg); color:var(--text); font-family:var(--sans); font-size:17px; line-height:1.7; -webkit-font-smoothing:antialiased; }
+  a{ color:inherit; }
+  ::selection{ background:var(--amber); color:var(--bg); }
+  :focus-visible{ outline:2px solid var(--amber); outline-offset:3px; border-radius:6px; }
+  header{ position:sticky; top:0; z-index:10; background:var(--head); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+  .bar{ width:min(1080px, 100% - 40px); margin-inline:auto; height:58px; display:flex; align-items:center; justify-content:space-between; }
+  .logo{ font-family:var(--display); font-weight:800; font-size:17px; letter-spacing:-.02em; text-decoration:none; display:flex; align-items:center; gap:10px; }
+  .logo i{ width:9px; height:9px; border-radius:50%; background:var(--amber); display:block; }
+  .back{ font-size:14px; color:var(--muted); text-decoration:none; }
+  .back:hover{ color:var(--amber); }
+  article{ width:min(720px, 100% - 40px); margin:0 auto; padding:56px 0 72px; }
+  .kicker{ font-family:var(--mono); font-size:13px; color:var(--muted); }
+  h1{ margin-top:12px; font-family:var(--display); font-weight:800; font-size:clamp(32px,5vw,48px); line-height:1.08; letter-spacing:-.035em; }
+  h1 em{ font-family:var(--serif); font-weight:400; color:var(--amber); }
+  .dek{ margin-top:14px; font-size:19px; color:var(--muted); }
+  .facts{ margin:28px 0 8px; display:grid; grid-template-columns:repeat(4,1fr); border-block:1px solid var(--line); }
+  .facts div{ padding:14px 0; }
+  .facts b{ display:block; font-family:var(--display); font-weight:800; font-size:24px; letter-spacing:-.03em; line-height:1.1; }
+  .facts span{ font-size:13px; color:var(--muted); }
+  h2{ margin-top:48px; font-family:var(--display); font-weight:800; font-size:26px; letter-spacing:-.025em; line-height:1.2; }
+  h3{ margin-top:28px; font-size:18px; font-weight:600; letter-spacing:-.01em; }
+  p, ul, ol{ margin-top:14px; }
+  p, li{ color:var(--muted); }
+  b, strong{ color:var(--text); font-weight:600; }
+  ul, ol{ padding-left:22px; }
+  li{ margin-top:6px; }
+  code{ font-family:var(--mono); font-size:.86em; color:var(--text); background:var(--card-2); border:1px solid var(--line); border-radius:6px; padding:1px 6px; }
+  .commit{ font-family:var(--mono); font-size:13.5px; color:var(--text); }
+  blockquote{ margin-top:16px; padding:12px 16px; border-left:2px solid var(--amber); background:var(--card); border-radius:0 10px 10px 0; font-family:var(--mono); font-size:13.5px; color:var(--text); line-height:1.6; }
+  .timeline{ list-style:none; padding:0; margin-top:18px; border-left:1px solid var(--line-2); }
+  .timeline li{ position:relative; padding:0 0 18px 22px; margin:0; }
+  .timeline li::before{ content:""; position:absolute; left:-5px; top:9px; width:9px; height:9px; border-radius:50%; background:var(--bg); border:2px solid var(--amber); }
+  .timeline .when{ display:block; font-family:var(--mono); font-size:12.5px; color:var(--amber); }
+  figure{ margin-top:22px; border:1px solid var(--line-2); border-radius:14px; overflow:hidden; }
+  figure img{ display:block; width:100%; height:auto; }
+  figcaption{ padding:10px 14px; font-size:13.5px; color:var(--dim); border-top:1px solid var(--line); }
+  .end{ margin-top:48px; padding:20px 22px; border:1px solid var(--line-2); border-radius:14px; background:var(--card); }
+  .end p{ margin-top:6px; }
+  .end a{ color:var(--text); font-weight:600; text-decoration-color:var(--amber); text-underline-offset:3px; }
+  footer{ border-top:1px solid var(--line); padding:22px 0 30px; color:var(--dim); font-size:13.5px; }
+  footer div{ width:min(1080px, 100% - 40px); margin-inline:auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+  @media (max-width:640px){ .facts{ grid-template-columns:1fr 1fr; } body{ font-size:16px; } }
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="../index.html"><i></i>Nazmul Hasan</a><a class="back" href="../index.html#writing">← All work</a></div></header>
+
+<article>
+  <p class="kicker">Build log · December 2026 · 7 min read</p>
+  <h1>Building JachAI: <em>what kept breaking,</em> and what I changed</h1>
+  <p class="dek">JachAI was my final project for Advanced Java. Here is how it actually came together, written from its commit history: the order things happened in, the bugs that kept coming back, and how I split the work between AI coding assistants.</p>
+
+  <div class="facts">
+    <div><b>440</b><span>commits</span></div>
+    <div><b>27</b><span>days, Oct 2 to 28</span></div>
+    <div><b>733</b><span>Java tests</span></div>
+    <div><b>178</b><span>browser checks</span></div>
+  </div>
+
+  <figure>
+    <img src="../assets/work/jachai-home.webp" alt="JachAI sign-in page with six one-click demo roles" width="1280" height="800">
+    <figcaption>The sign-in page. Six one-click demo roles, so anyone can try it without an account.</figcaption>
+  </figure>
+
+  <h2>The problem</h2>
+  <p>Most online tests have the same weak spots. The timer lives in the browser, so it can be edited. Questions can change after people have started. A score is just a number, and a certificate is a picture anyone can edit.</p>
+  <p>JachAI is a tests-and-certificates platform for schools, training centres and hiring teams. It has three answers to those weak spots: <b>the server keeps the clock</b>, <b>a published test is an immutable version</b>, and <b>every certificate can be checked by anyone</b> with a short code. AI can draft questions, but a person has to approve each one before a student sees it.</p>
+
+  <h2>How it came together</h2>
+  <p>The commit history falls into clear stages. Two days carry almost half the work.</p>
+  <ol class="timeline">
+    <li><span class="when">Oct 2 · 29 commits</span>The backend in vertical slices: password reset, result release, certificate issuing and verification, courses and batches, hiring campaigns, a queued email outbox, Redis rate limits, plan limits, and sandbox payments with SSLCOMMERZ and bKash.</li>
+    <li><span class="when">Oct 3 to 4 · 209 commits</span>Hardening. Pagination everywhere, audit trails for every role change, the first dashboard, and a rebuilt stylesheet as a tokenized design system. Most of the bugs in this post were found here.</li>
+    <li><span class="when">Oct 5 to 7 · 75 commits</span>Moving to MongoDB Atlas, onboarding with workspace join codes, personal AI practice with a daily quota, and tightening the identity flows: one live verification link per account, reset links that die after a security change.</li>
+    <li><span class="when">Oct 8 · 54 commits</span>A support centre, a React pilot for one screen, and the HTTPS production configuration.</li>
+    <li><span class="when">Oct 9 to 12 · 52 commits</span>Getting it live on free hosting, a login session that survives a reload, the whole interface in Bangla, and a second AI provider as a fallback.</li>
+    <li><span class="when">Oct 13 to 28 · 21 commits</span>A visual README, guided practice sessions, hiring funnel analytics, and a resume checker.</li>
+  </ol>
+
+  <h2>The bugs that kept coming back</h2>
+
+  <h3>1. MongoDB does not store time the way Java does</h3>
+  <p>Java's <code>Instant</code> keeps nanoseconds. MongoDB stores dates to the millisecond. So a value that went in and came back out was no longer equal to itself, and every check that compared them broke. It showed up in two different features on the same day:</p>
+  <blockquote>Make manual TEAM grants idempotent after Mongo date round-trip<br>Preserve Talent invite retry window across Mongo date precision</blockquote>
+  <p><b>Fix:</b> compare at the precision the database keeps, and test against a real MongoDB, not only mocks.</p>
+
+  <h3>2. Integration tests that looked right and proved nothing</h3>
+  <p>On October 3 alone, five commits fixed the MongoDB integration tests themselves: the connection string, the Spring context, the cleanup, and finally one called <span class="commit">Make Mongo race and TTL integration assertions meaningful</span>. A test that passes is not the same as a test that checks something. Now the real-database tests are opt-in, guarded before Spring starts, and skipped with a clear message when no database is available.</p>
+
+  <h3>3. Race conditions in usage limits</h3>
+  <p>Each plan has limits: tests, invitations, AI requests and certificates. Counting usage under concurrent requests went wrong in several ways before it went right:</p>
+  <blockquote>Fix three correctness issues in entitlement usage reconciliation<br>Harden entitlement reconciliation against TTL and ABA races<br>Retry first-bucket reservation after insert race<br>Reserve AI daily quota atomically in Redis</blockquote>
+  <p><b>Fix:</b> reserve atomically first, then record. Any count that drifts can be repaired from the durable records, and an admin can trigger that repair.</p>
+
+  <h3>4. An error message that blamed the wrong thing</h3>
+  <p>One day the app would not start. The exception blamed the JDK: <code>module java.base does not "opens java.math"</code>. The real cause was a repository method named <code>sumAmountBdtBy…</code>. Spring Data MongoDB has no derived <code>sum</code> query, so it read the method as an ordinary finder and then failed trying to turn a document into a <code>BigDecimal</code>. <b>Fix:</b> a real aggregation for the total. <b>Lesson:</b> read the whole stack trace before believing its first line.</p>
+
+  <h3>5. Free hosting fights back</h3>
+  <ul>
+    <li>Render's builds failed with <b>HTTP 429</b> from Maven Central, so the build now goes through a mirror with retries.</li>
+    <li>At one point the container stopped starting the JVM. That was fixed, and the build no longer resolves a test tree it throws away.</li>
+    <li>The free server sleeps. Instead of a blank wait, the app now says the server is waking up. It also keeps a minimum of database connections open, and the health check pings MongoDB.</li>
+    <li>A missing setting used to fail somewhere unrelated. Now the app <b>reports every missing production setting at once</b>, and a small "connection doctor" diagnoses MongoDB settings without printing secrets.</li>
+  </ul>
+
+  <h3>6. Links that signed people out</h3>
+  <p>Three commits on the same day: header and footer links signed people out, then the logo did too. Later, a reload lost the session. <b>Fix:</b> an HttpOnly refresh cookie, a session restored on load, and the same header on every page.</p>
+
+  <h3>7. Payments and email: assume the callback never comes</h3>
+  <p>Sandbox payment callbacks can get lost, so the server recovers them by asking the provider directly. It checks payment ID, order ID, transaction ID, amount, currency and status before upgrading a plan, and a repeated callback cannot add the term twice. Email works the same way: an outbox with bounded retries, a lease that stops a stale worker from sending twice, and messages reported as <i>queued</i> until they are actually delivered.</p>
+
+  <h2>Working with three AI assistants</h2>
+  <p>I built JachAI with AI coding assistants, and I want to be plain about it. About a quarter of the commits carry a Claude co-author line, and some carry Copilot. Later, Codex owned the backend while Claude owned the UI.</p>
+  <p>Two agents in one folder will overwrite each other, so I wrote the rules down in <code>WORK_SPLIT.md</code>:</p>
+  <ul>
+    <li><b>File ownership.</b> Codex owns <code>src/main/java</code> and the backend tests. Claude owns the templates, static files and browser tests. Neither edits the other's files.</li>
+    <li><b>One checkout, no surprises.</b> Neither agent switches branches, rebases, merges, pushes or deploys while the other is working. I decide when work is merged.</li>
+    <li><b>A written contract.</b> When the UI needed something from the API, the request went into the file, and the backend answered there. For example, the practice recap needed the correct answer and an explanation, and the backend added them.</li>
+  </ul>
+  <p>My job was to choose what to build, set the boundaries, read the changes, and run the tests before merging. One commit from October 8 is simply <span class="commit">Review the delivery branch for merge, and recommend against merging</span>. Saying no to a branch was part of the work too.</p>
+
+  <h2>Rewriting the interface three times</h2>
+  <p>The UI went from server-rendered templates, to a tokenized design system (Oct 4), to a React pilot for one screen (Oct 8), to a pass that rewrote every label in plain words and translated the whole app into Bangla, including the AI tutor (Oct 10 to 12). Forty-four server error messages were rewritten so a person can act on them. The plain-words pass did more for the product than any visual redesign.</p>
+
+  <h2>Where it stands</h2>
+  <p>JachAI is a working, tested <b>demo-grade platform</b>, not a production service. Payments are sandbox only. The demo runs on free hosting and shares its demo data. Some things still need checking against live services before any real launch: MongoDB concurrency at scale, Google sign-in on the public site, and rate limits behind a load balancer. I would rather say that than look finished.</p>
+
+  <h2>What I'd take to the next project</h2>
+  <ul>
+    <li><b>Test against the real database from day one.</b> The date-precision and race bugs only showed up there.</li>
+    <li><b>Write the API contract before splitting the work.</b> The UI-to-backend request file worked because it was written down.</li>
+    <li><b>Make the app explain itself.</b> Missing settings, a sleeping server, a queued email: saying what is happening saved more time than any debugger.</li>
+  </ul>
+
+  <div class="end">
+    <b>Try it or read the code</b>
+    <p><a href="https://jachai.nazmulhsn.me" target="_blank" rel="noopener">Open the live demo</a> · <a href="https://github.com/Nazmul142965/jachAI" target="_blank" rel="noopener">Source on GitHub</a> · <a href="../index.html#case">Case study</a></p>
+  </div>
+</article>
+
+<footer><div><span>© 2026 · Dhaka, Bangladesh</span><span>Designed and built by Nazmul Hasan</span></div></footer>
+</body>
+</html>
